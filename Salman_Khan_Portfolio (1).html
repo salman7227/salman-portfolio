@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salman Humer Khan — Data Analytics Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161F2E;
+    --ink-soft:#232F44;
+    --paper:#EDEAE1;
+    --paper-line:#D9D4C4;
+    --amber:#D9A441;
+    --teal:#3E8E8B;
+    --coral:#E0574A;
+    --text-on-ink:#EDEAE1;
+    --text-on-paper:#1B2430;
+    --muted-on-paper:#5B6577;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--text-on-paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(22,31,46,0.96);
+    backdrop-filter:blur(6px);
+    color:var(--text-on-ink);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 6vw;
+    border-bottom:1px solid rgba(237,234,225,0.1);
+  }
+  nav .brand{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:0.04em;}
+  nav .brand span{color:var(--amber);}
+  nav ul{list-style:none;display:flex;gap:28px;}
+  nav ul li a{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-decoration:none;
+    text-transform:uppercase;letter-spacing:0.08em;color:var(--text-on-ink);
+    opacity:0.75;transition:opacity .2s, color .2s;
+    padding-bottom:2px;border-bottom:1px solid transparent;
+  }
+  nav ul li a:hover{opacity:1;border-color:var(--amber);color:var(--amber);}
+  .nav-toggle{display:none;background:none;border:none;color:var(--text-on-ink);font-size:22px;cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background:var(--ink);
+    color:var(--text-on-ink);
+    padding:64px 6vw 80px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:48px;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(rgba(237,234,225,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237,234,225,0.045) 1px, transparent 1px);
+    background-size:42px 42px;
+    pointer-events:none;
+  }
+  .hero-left, .hero-right{position:relative;z-index:1;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:18px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:8px;height:8px;background:var(--amber);border-radius:50%;display:inline-block;
+    box-shadow:0 0 0 4px rgba(217,164,65,0.18);}
+  .hero h1{font-size:clamp(38px,5.2vw,64px);font-weight:600;line-height:1.04;margin-bottom:18px;}
+  .hero h1 em{font-style:normal;color:var(--amber);}
+  .hero p.lede{max-width:52ch;font-size:16.5px;color:rgba(237,234,225,0.82);margin-bottom:30px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.03em;
+    padding:13px 22px;border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, background .2s;
+  }
+  .btn-primary{background:var(--amber);color:var(--ink);font-weight:600;}
+  .btn-primary:hover{transform:translateY(-2px);background:#e6b555;}
+  .btn-ghost{border:1px solid rgba(237,234,225,0.35);color:var(--text-on-ink);}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px);}
+  .hero-links{display:flex;gap:20px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12.5px;}
+  .hero-links a{text-decoration:none;color:rgba(237,234,225,0.7);border-bottom:1px dotted rgba(237,234,225,0.35);padding-bottom:2px;transition:color .2s,border-color .2s;}
+  .hero-links a:hover{color:var(--teal);border-color:var(--teal);}
+
+  /* photo + dashboard signature */
+  .hero-right{display:flex;flex-direction:column;gap:18px;justify-content:center;height:100%;}
+  .photo-frame{
+    width:100%;max-width:280px;aspect-ratio:3/4;margin:0 auto;border-radius:6px;overflow:hidden;
+    border:1px solid rgba(237,234,225,0.18);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+  .photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:grayscale(0.08) contrast(1.03);}
+  .dash{
+    background:var(--ink-soft);border:1px solid rgba(237,234,225,0.12);border-radius:6px;
+    padding:22px 26px;max-width:380px;width:100%;margin:0 auto;
+  }
+  .dash-head{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    color:rgba(237,234,225,0.5);margin-bottom:14px;display:flex;justify-content:space-between;
+  }
+  .dash-row{display:flex;align-items:baseline;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(237,234,225,0.08);}
+  .dash-row:first-of-type{border-top:none;}
+  .dash-label{font-size:12.5px;color:rgba(237,234,225,0.75);}
+  .dash-value{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;color:var(--amber);}
+  .dash-value.teal{color:var(--teal);}
+  .bar-track{height:5px;background:rgba(237,234,225,0.1);border-radius:3px;margin-top:6px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--teal);border-radius:3px;width:0%;transition:width 1.4s cubic-bezier(.2,.8,.2,1);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:80px 6vw;max-width:1180px;margin:0 auto;}
+  .section-head{margin-bottom:44px;max-width:60ch;}
+  .section-head .eyebrow{color:var(--teal);}
+  .section-head .eyebrow::before{background:var(--teal);box-shadow:0 0 0 4px rgba(62,142,139,0.16);}
+  .section-head h2{font-size:clamp(26px,3.2vw,36px);font-weight:600;}
+  .section-head p{color:var(--muted-on-paper);margin-top:10px;font-size:15px;max-width:56ch;}
+
+  /* about */
+  #about .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;}
+  #about p{color:var(--text-on-paper);font-size:16px;margin-bottom:16px;max-width:60ch;}
+  .lang-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+  .lang-list span{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--ink);color:var(--paper);
+    padding:6px 12px;border-radius:20px;
+  }
+  .about-side{
+    border-left:2px solid var(--paper-line);padding-left:24px;
+  }
+  .about-side h4{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted-on-paper);margin-bottom:10px;}
+  .about-side ul{list-style:none;margin-bottom:24px;}
+  .about-side li{font-size:14.5px;margin-bottom:6px;}
+
+  /* skills as query table */
+  .query-table{
+    border:1px solid var(--paper-line);border-radius:6px;overflow:hidden;background:#fff;
+  }
+  .query-head{
+    background:var(--ink);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:12px;
+    padding:12px 20px;letter-spacing:0.04em;
+  }
+  .query-row{
+    display:grid;grid-template-columns:220px 1fr;border-top:1px solid var(--paper-line);
+  }
+  .query-row:first-child{border-top:none;}
+  .query-cell-key{
+    padding:16px 20px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--teal);
+    background:#F7F5EE;border-right:1px solid var(--paper-line);
+  }
+  .query-cell-val{padding:16px 20px;font-size:14.5px;color:var(--text-on-paper);}
+
+  /* experience as log */
+  .log{background:var(--ink);border-radius:8px;padding:8px 0;color:var(--text-on-ink);}
+  .log-line{
+    display:grid;grid-template-columns:120px 1fr;gap:18px;padding:18px 26px;
+    border-bottom:1px solid rgba(237,234,225,0.08);
+  }
+  .log-line:last-child{border-bottom:none;}
+  .log-time{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber);white-space:nowrap;}
+  .log-body h4{font-size:16px;font-weight:600;margin-bottom:5px;font-family:'Inter',sans-serif;}
+  .log-body p{font-size:13.8px;color:rgba(237,234,225,0.72);}
+  .tag{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+    background:rgba(62,142,139,0.18);color:var(--teal);padding:3px 9px;border-radius:3px;margin-top:8px;letter-spacing:0.04em;
+  }
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .proj-card{
+    background:#fff;border:1px solid var(--paper-line);border-radius:8px;padding:26px;
+    display:flex;flex-direction:column;gap:14px;transition:transform .2s, box-shadow .2s;
+  }
+  .proj-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(22,31,46,0.35);}
+  .proj-icon{width:38px;height:38px;}
+  .proj-card h3{font-size:18px;font-weight:600;}
+  .proj-card p{font-size:14px;color:var(--muted-on-paper);}
+  .proj-meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--teal);letter-spacing:0.03em;margin-top:auto;padding-top:10px;border-top:1px dashed var(--paper-line);}
+
+  /* education timeline */
+  .edu-list{display:flex;flex-direction:column;}
+  .edu-item{
+    display:grid;grid-template-columns:160px 1fr;gap:22px;padding:22px 0;border-top:1px solid var(--paper-line);
+  }
+  .edu-item:first-child{border-top:none;}
+  .edu-year{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--amber);font-weight:600;}
+  .edu-item h4{font-size:16.5px;font-weight:600;margin-bottom:4px;}
+  .edu-item p{font-size:13.8px;color:var(--muted-on-paper);}
+
+  /* contact */
+  footer{
+    background:var(--ink);color:var(--text-on-ink);padding:70px 6vw 40px;
+  }
+  .contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;max-width:1180px;margin:0 auto;}
+  footer h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:18px;}
+  footer p.lede{color:rgba(237,234,225,0.75);max-width:48ch;margin-bottom:26px;}
+  .contact-list{display:flex;flex-direction:column;gap:16px;}
+  .contact-list a{
+    text-decoration:none;color:var(--text-on-ink);font-size:15px;display:flex;align-items:center;gap:12px;
+    padding:14px 18px;border:1px solid rgba(237,234,225,0.14);border-radius:6px;transition:border-color .2s,background .2s;
+  }
+  .contact-list a:hover{border-color:var(--amber);background:rgba(217,164,65,0.06);}
+  .contact-list .k{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--amber);width:70px;flex-shrink:0;text-transform:uppercase;letter-spacing:0.06em;}
+  .foot-bottom{
+    max-width:1180px;margin:50px auto 0;padding-top:24px;border-top:1px solid rgba(237,234,225,0.1);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:rgba(237,234,225,0.45);
+  }
+
+  @media (max-width:900px){
+    header.hero{grid-template-columns:1fr;padding:48px 6vw 56px;}
+    .hero-right{order:-1;}
+    #about .about-grid{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .query-row{grid-template-columns:1fr;}
+    .query-cell-key{border-right:none;border-bottom:1px solid var(--paper-line);}
+    .log-line{grid-template-columns:1fr;gap:6px;}
+    .log-time{margin-bottom:2px;}
+    .edu-item{grid-template-columns:1fr;gap:6px;}
+    .contact-list a{flex-wrap:wrap;}
+    nav ul{position:fixed;top:60px;left:0;right:0;background:var(--ink);flex-direction:column;
+      padding:20px 6vw;gap:18px;transform:translateY(-150%);transition:transform .25s ease;border-bottom:1px solid rgba(237,234,225,0.1);}
+    nav ul.open{transform:translateY(0);}
+    .nav-toggle{display:block;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .bar-fill, .proj-card{transition:none;}
+  }
+  :focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">salman<span>.khan</span> / data-analytics</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  <ul id="navList">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Available for Data Analyst roles</div>
+    <h1>Salman Humer Khan<br><em>turns raw data</em> into clear decisions.</h1>
+    <p class="lede">Computer Engineering graduate (Diploma, MSBTE) currently pursuing B.E. at SGBAU, based in Akola, Maharashtra. I clean, model, and visualize data with Python, SQL, and Power BI — and I've run that process end-to-end on real analytics projects and job simulations.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+    <div class="hero-links">
+      <a href="mailto:salman2619.k@gmail.com">salman2619.k@gmail.com</a>
+      <a href="tel:+917276012619">+91-7276012619</a>
+      <a href="https://github.com/salman7227" target="_blank" rel="noopener">github.com/salman7227</a>
+      <a href="https://linkedin.com/in/salman72" target="_blank" rel="noopener">linkedin.com/in/salman72</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="dash">
+      <div class="dash-head"><span>dataset_summary.log</span><span>live</span></div>
+      <div class="dash-row">
+        <div>
+          <div class="dash-label">Orders analyzed — EDA</div>
+          <div class="bar-track"><div class="bar-fill" data-width="100%" style="width:0%"></div></div>
+        </div>
+        <div class="dash-value" data-count="2000">0</div>
+      </div>
+      <div class="dash-row">
+        <div>
+          <div class="dash-label">Normalized DB tables</div>
+          <div class="bar-track"><div class="bar-fill" data-width="60%" style="width:0%;background:var(--amber);"></div></div>
+        </div>
+        <div class="dash-value teal" data-count="6">0</div>
+      </div>
+      <div class="dash-row">
+        <div>
+          <div class="dash-label">Forage simulations completed</div>
+          <div class="bar-track"><div class="bar-fill" data-width="45%" style="width:0%"></div></div>
+        </div>
+        <div class="dash-value" data-count="3">0</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head">
+    <div class="eyebrow">About</div>
+    <h2>Detail-oriented, simulation-tested, project-driven.</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>I'm a Computer Engineering fresher pursuing my B.E. at Sant Gadge Baba Amravati University, after completing a Diploma in Computer Engineering under MSBTE. My focus is data analytics — exploratory data analysis, data cleaning, dashboarding, and SQL database design — backed by hands-on projects rather than just coursework.</p>
+      <p>I've completed the Deloitte Australia and Tata Group data analytics virtual job simulations, and built end-to-end analytics projects covering everything from raw e-commerce order data to normalized hospital databases and Power BI dashboards. I'm looking for an entry-level Data Analyst role where I can turn that groundwork into real business insight.</p>
+      <div class="lang-list">
+        <span>English</span><span>Hindi</span><span>Marathi</span><span>Urdu</span>
+      </div>
+    </div>
+    <div class="about-side">
+      <h4>Currently</h4>
+      <ul>
+        <li>Pursuing B.E. — SGBAU (2025–2027)</li>
+        <li>Job-hunting: Data Analyst / Python Developer</li>
+        <li>Based in Akola, Maharashtra, India</li>
+      </ul>
+      <h4>Looking for</h4>
+      <ul>
+        <li>Entry-level Data Analyst roles</li>
+        <li>Remote or Hyderabad / Pune based</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <div class="eyebrow">Skills</div>
+    <h2>Skills &amp; Tools</h2>
+    <p>The technical stack I use to move from raw data to a decision-ready report.</p>
+  </div>
+  <div class="query-table">
+    <div class="query-head">// core_technical_skills</div>
+    <div class="query-row">
+      <div class="query-cell-key">data_analysis</div>
+      <div class="query-cell-val">Exploratory Data Analysis (EDA), Data Cleaning, Reporting, Statistical Analysis</div>
+    </div>
+    <div class="query-row">
+      <div class="query-cell-key">visualization</div>
+      <div class="query-cell-val">Power BI (Dashboards, DAX, Reports), Tableau, Excel (Pivot Tables, Charts)</div>
+    </div>
+    <div class="query-row">
+      <div class="query-cell-key">programming</div>
+      <div class="query-cell-val">Python (Pandas, NumPy, Matplotlib, Seaborn), Bash Scripting</div>
+    </div>
+    <div class="query-row">
+      <div class="query-cell-key">databases_sql</div>
+      <div class="query-cell-val">SQL (Joins, Aggregations, Group By, Subqueries), MySQL</div>
+    </div>
+    <div class="query-row">
+      <div class="query-cell-key">cloud_monitoring</div>
+      <div class="query-cell-val">AWS CloudWatch, Azure Monitor (Alerts &amp; Dashboards)</div>
+    </div>
+    <div class="query-row">
+      <div class="query-cell-key">tools</div>
+      <div class="query-cell-val">MS Excel, Git, GitHub, VS Code, Jupyter Notebook</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head">
+    <div class="eyebrow">Experience</div>
+    <h2>Job Simulations</h2>
+    <p>Virtual job simulations that mirror real analyst workflows, end to end.</p>
+  </div>
+  <div class="log">
+    <div class="log-line">
+      <div class="log-time">forage / deloitte-au</div>
+      <div class="log-body">
+        <h4>Data Analytics Job Simulation — Deloitte Australia</h4>
+        <p>Performed data cleaning, exploratory data analysis, and dashboard reporting on a simulated client dataset.</p>
+        <span class="tag">EDA · Reporting</span>
+      </div>
+    </div>
+    <div class="log-line">
+      <div class="log-time">forage / tata-group</div>
+      <div class="log-body">
+        <h4>Data Visualisation Job Simulation — Tata Group</h4>
+        <p>Built dashboards and presented business insights derived from raw datasets.</p>
+        <span class="tag">Dashboards · Insights</span>
+      </div>
+    </div>
+    <div class="log-line">
+      <div class="log-time">forage / tata-genai</div>
+      <div class="log-body">
+        <h4>GenAI Powered Data Analytics Job Simulation — Tata Group</h4>
+        <p>Applied GenAI techniques to accelerate data analysis and surface deeper insights.</p>
+        <span class="tag">GenAI · Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <div class="eyebrow">Projects</div>
+    <h2>Work I've shipped, start to finish.</h2>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <svg class="proj-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="14" width="4" height="8" fill="#3E8E8B"/><rect x="10" y="8" width="4" height="14" fill="#D9A441"/><rect x="18" y="3" width="4" height="19" fill="#E0574A"/></svg>
+      <h3>E-Commerce Sales — Exploratory Data Analysis</h3>
+      <p>Analyzed 2,000 Indian e-commerce orders (Jan–Dec 2023) using Python (Pandas, Matplotlib, Seaborn) to uncover revenue trends, category performance, and regional sales patterns.</p>
+      <div class="proj-meta">python · pandas · matplotlib · seaborn</div>
+    </div>
+    <div class="proj-card">
+      <svg class="proj-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="2" stroke="#3E8E8B" stroke-width="1.6"/><line x1="2" y1="9" x2="22" y2="9" stroke="#3E8E8B" stroke-width="1.6"/><line x1="9" y1="9" x2="9" y2="22" stroke="#3E8E8B" stroke-width="1.6"/></svg>
+      <h3>Hospital Management System — SQL Database</h3>
+      <p>Designed a normalized 6-table relational database modeling a real-world hospital system, applying foreign key constraints and referential integrity principles.</p>
+      <div class="proj-meta">mysql · schema design · normalization</div>
+    </div>
+    <div class="proj-card">
+      <svg class="proj-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#D9A441" stroke-width="1.6"/><path d="M12 6v6l4 2" stroke="#D9A441" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <h3>Sales Dashboard — Power BI</h3>
+      <p>Interactive Power BI dashboards analyzing product sales performance — surfacing trends, top-performing products, profit margins, and regional performance for decision-making.</p>
+      <div class="proj-meta">power bi · dax · dashboards</div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <div class="eyebrow">Education</div>
+    <h2>Foundation, formally.</h2>
+  </div>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div class="edu-year">2025 – 2027</div>
+      <div>
+        <h4>Bachelor of Engineering — Computer Engineering, SGBAU</h4>
+        <p>Manav School of Engineering and Technology, Vyala, Akola · 7 CGPA · Pursuing</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2025</div>
+      <div>
+        <h4>Diploma in Computer Engineering — MSBTE</h4>
+        <p>Manav School of Engineering and Technology, Vyala, Akola · 63%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="contact-grid">
+    <div>
+      <h2>Let's talk data.</h2>
+      <p class="lede">Open to entry-level Data Analyst and Python Developer roles — remote, Hyderabad, or Pune. Reach out directly below.</p>
+    </div>
+    <div class="contact-list">
+      <a href="mailto:salman2619.k@gmail.com"><span class="k">Email</span> salman2619.k@gmail.com</a>
+      <a href="tel:+917276012619"><span class="k">Phone</span> +91-7276012619</a>
+      <a href="https://github.com/salman7227" target="_blank" rel="noopener"><span class="k">GitHub</span> github.com/salman7227</a>
+      <a href="https://linkedin.com/in/salman72" target="_blank" rel="noopener"><span class="k">LinkedIn</span> linkedin.com/in/salman72</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>Akola, Maharashtra, India</span>
+    <span>© 2026 Salman Humer Khan</span>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.getElementById('navList');
+  navToggle.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  // count-up + bar animation on hero visible
+  function animateDash(){
+    document.querySelectorAll('.bar-fill').forEach(el => {
+      el.style.width = el.dataset.width;
+    });
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseInt(el.dataset.count, 10);
+      const duration = 1200;
+      const start = performance.now();
+      function step(now){
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  window.addEventListener('load', () => setTimeout(animateDash, 300));
+</script>
+
+</body>
+</html>
